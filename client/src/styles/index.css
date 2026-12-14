@@ -1,0 +1,55 @@
+@import 'tailwindcss';
+
+@theme {
+  --font-sans:
+    'Inter', ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+
+  --color-canvas: var(--se-canvas);
+  --color-surface: var(--se-surface);
+  --color-ink: var(--se-ink);
+  --color-muted: var(--se-muted);
+  --color-border: var(--se-border);
+  --color-accent: var(--se-accent);
+  --color-accent-fg: var(--se-accent-fg);
+  --color-positive: var(--se-positive);
+  --color-negative: var(--se-negative);
+}
+
+:root {
+  --se-canvas: #fafafa;
+  --se-surface: #ffffff;
+  --se-ink: #111827;
+  --se-muted: #6b7280;
+  --se-border: #e5e7eb;
+  --se-accent: #1f2937;
+  --se-accent-fg: #ffffff;
+  --se-positive: #15803d;
+  --se-negative: #b91c1c;
+}
+
+.dark {
+  --se-canvas: #0e1013;
+  --se-surface: #15181d;
+  --se-ink: #eef0f3;
+  --se-muted: #8f96a3;
+  --se-border: #262b33;
+  --se-accent: #e5e7eb;
+  --se-accent-fg: #0e1013;
+  --se-positive: #4ade80;
+  --se-negative: #f87171;
+}
+
+@layer base {
+  html,
+  body {
+    background-color: var(--color-canvas);
+    color: var(--color-ink);
+    font-family: var(--font-sans);
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  .tabular-nums {
+    font-variant-numeric: tabular-nums;
+  }
+}

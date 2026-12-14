@@ -1,0 +1,35 @@
+{
+  "name": "spliteasy-app",
+  "private": true,
+  "version": "0.1.0",
+  "description": "SplitEasy — minimal shared expense ledger built with MERN + TypeScript.",
+  "engines": {
+    "node": ">=20.0.0"
+  },
+  "workspaces": [
+    "shared",
+    "server",
+    "client"
+  ],
+  "scripts": {
+    "dev": "npm run build -w @spliteasy/shared && concurrently -n shared,api,web -c magenta,cyan,green \"npm run dev -w @spliteasy/shared\" \"npm run dev -w @spliteasy/server\" \"npm run dev -w @spliteasy/client\"",
+    "build": "npm run build -w @spliteasy/shared && npm run build -w @spliteasy/server && npm run build -w @spliteasy/client",
+    "start": "npm run start -w @spliteasy/server",
+    "seed": "npm run build -w @spliteasy/shared && npm run seed -w @spliteasy/server",
+    "test": "tsx --test shared/tests/*.test.ts",
+    "typecheck": "npm run build -w @spliteasy/shared && npm run typecheck -w @spliteasy/server && npm run typecheck -w @spliteasy/client",
+    "lint": "eslint .",
+    "format": "prettier --write .",
+    "format:check": "prettier --check ."
+  },
+  "devDependencies": {
+    "@eslint/js": "^10.0.1",
+    "concurrently": "^10.1.0",
+    "eslint": "^10.17.0",
+    "eslint-plugin-react-hooks": "^7.1.1",
+    "eslint-plugin-react-refresh": "^0.5.8",
+    "prettier": "^3.10.3",
+    "typescript": "~5.9.3",
+    "typescript-eslint": "^8.75.0"
+  }
+}
